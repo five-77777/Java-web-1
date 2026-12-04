@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>可选课程 - 高校选课系统</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body class="page">
+    <main class="card course-card">
+        <div class="course-header">
+            <div>
+                <h1 class="card-title">可选课程</h1>
+                <p class="card-subtitle">以下为当前仍有剩余名额的全部课程</p>
+            </div>
+            <button id="refresh-button" type="button" class="button button-secondary">刷新</button>
+        </div>
+
+        <p id="course-summary" class="summary" hidden></p>
+
+        <div id="status-box" class="status-box status-loading" role="status" aria-live="polite">
+            <span class="spinner" aria-hidden="true"></span>
+            <span id="status-text">正在加载课程，请稍候…</span>
+        </div>
+
+        <div id="course-table-wrapper" class="table-wrapper" hidden>
+            <table class="course-table">
+                <thead>
+                <tr>
+                    <th scope="col">课程编号</th>
+                    <th scope="col">课程名称</th>
+                    <th scope="col">教师姓名</th>
+                    <th scope="col">学分</th>
+                    <th scope="col">课程容量</th>
+                    <th scope="col">剩余名额</th>
+                </tr>
+                </thead>
+                <tbody id="course-body"></tbody>
+            </table>
+        </div>
+
+        <button id="retry-button" type="button" class="button button-secondary" hidden>重新加载</button>
+        <a id="login-link" class="button button-primary" href="./index.html" hidden>返回登录页</a>
+    </main>
+
+    <script src="./js/courses.js"></script>
+</body>
+</html>

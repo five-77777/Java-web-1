@@ -1,0 +1,289 @@
+/* 高校选课系统 - 纯原生样式，无任何外部依赖 */
+:root {
+    --color-primary: #2457d6;
+    --color-primary-hover: #1b45b3;
+    --color-secondary: #eef2fb;
+    --color-secondary-hover: #dde6f8;
+    --color-text: #1f2430;
+    --color-text-muted: #6b7280;
+    --color-border: #d9dee8;
+    --color-error-bg: #fdecec;
+    --color-error-text: #b42318;
+    --color-error-border: #f5b5b5;
+    --color-warning-bg: #fff7e6;
+    --color-warning-text: #9a5700;
+    --color-warning-border: #f3d19a;
+    --color-page-bg: #f3f5f9;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* 作者样式里的 display 会覆盖浏览器默认的 [hidden]，这里保证 hidden 属性始终生效 */
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    color: var(--color-text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    background-color: var(--color-page-bg);
+}
+
+.page {
+    min-height: 100vh;
+    padding: 32px 16px;
+}
+
+.page-centered {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.card {
+    width: 100%;
+    padding: 32px;
+    background-color: #ffffff;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(31, 36, 48, 0.08);
+}
+
+.login-card {
+    max-width: 400px;
+}
+
+.course-card {
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.card-title {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.card-subtitle {
+    margin: 8px 0 24px;
+    color: var(--color-text-muted);
+    font-size: 14px;
+}
+
+.course-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.course-header .card-subtitle {
+    margin-bottom: 20px;
+}
+
+/* 表单 */
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-field label {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.form-field input {
+    width: 100%;
+    height: 42px;
+    padding: 0 12px;
+    color: var(--color-text);
+    font-size: 15px;
+    background-color: #ffffff;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.form-field input:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(36, 87, 214, 0.15);
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 0 20px;
+    color: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.15s;
+}
+
+.button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.button-primary {
+    color: #ffffff;
+    background-color: var(--color-primary);
+}
+
+.button-primary:hover:not(:disabled) {
+    background-color: var(--color-primary-hover);
+}
+
+.button-secondary {
+    color: var(--color-text);
+    background-color: var(--color-secondary);
+    border-color: var(--color-border);
+}
+
+.button-secondary:hover:not(:disabled) {
+    background-color: var(--color-secondary-hover);
+}
+
+/* 登录页提示 */
+.message {
+    margin: 16px 0 0;
+    padding: 10px 12px;
+    color: var(--color-error-text);
+    font-size: 14px;
+    background-color: var(--color-error-bg);
+    border: 1px solid var(--color-error-border);
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+
+/* 课程页状态与列表 */
+.summary {
+    margin: 0 0 12px;
+    color: var(--color-text-muted);
+    font-size: 14px;
+}
+
+.status-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    font-size: 15px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+
+.status-loading {
+    color: var(--color-text-muted);
+    background-color: var(--color-secondary);
+}
+
+.status-error {
+    color: var(--color-error-text);
+    background-color: var(--color-error-bg);
+    border-color: var(--color-error-border);
+}
+
+.status-warning {
+    color: var(--color-warning-text);
+    background-color: var(--color-warning-bg);
+    border-color: var(--color-warning-border);
+}
+
+.status-empty {
+    color: var(--color-text-muted);
+    background-color: var(--color-secondary);
+}
+
+.spinner {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(36, 87, 214, 0.25);
+    border-top-color: var(--color-primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.table-wrapper {
+    overflow-x: auto;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+}
+
+.course-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+}
+
+.course-table th,
+.course-table td {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.course-table th {
+    color: var(--color-text-muted);
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    background-color: #f8f9fc;
+}
+
+.course-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.course-table tbody tr:hover td {
+    background-color: #f8f9fc;
+}
+
+#retry-button,
+#login-link {
+    margin-top: 16px;
+    margin-right: 8px;
+}
+
+@media (max-width: 600px) {
+    .card {
+        padding: 24px 16px;
+    }
+
+    .button {
+        width: 100%;
+    }
+
+    .course-header {
+        flex-direction: column;
+    }
+}

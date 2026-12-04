@@ -1,0 +1,22 @@
+# Maven build output
+target/
+
+# IDE metadata
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# OS & temporary files
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+
+# Local environment secrets (never commit real credentials)
+.env
+.env.*
+setenv.bat
+setenv.sh
